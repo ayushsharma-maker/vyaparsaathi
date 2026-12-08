@@ -373,9 +373,16 @@ function Review({ msg, products, customers, prices, business, view }: { msg: Inb
     if (!p) {
       warnings.push(l.query ? `“${l.query}” is not in your catalogue. Pick a product or remove the line.` : "Pick a product.");
       status = "problem";
-    } else if (!l.confirmed && l.aiStatus === "check" && l.aiWarnings.some((w) => w.startsWith("Not fully sure"))) {
-      warnings.push("AI is not fully sure about this match. Please confirm.");
-      status = "check";
+    } else if (!l.confirmed && l.aiStatus === "check") {
+      // Match doubts from the server review: low confidence, or customer words this product lacks (e.g. "white").
+      const doubt = l.aiWarnings.find((w) => w.startsWith("Customer asked for"));
+      if (doubt) {
+        warnings.push(doubt);
+        status = "check";
+      } else if (l.aiWarnings.some((w) => w.startsWith("Not fully sure"))) {
+        warnings.push("AI is not fully sure about this match. Please confirm.");
+        status = "check";
+      }
     }
     if (!l.qty || l.qty <= 0) {
       warnings.push("Quantity is not clear.");
