@@ -92,6 +92,18 @@ In Supabase Auth, set the **Site URL** and **Redirect URLs** to your deployed do
 
 ---
 
+## Deploying to Vercel
+
+1. Push this folder to a GitHub repository (private is fine) and import it in Vercel. The framework is detected as Next.js; no build settings need changing.
+2. In **Project → Settings → Environment Variables**, add the same variables as `.env.local` (`NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, and optionally `GEMINI_API_KEY`, `DEMO_EMAIL`, `DEMO_PASSWORD`). Never commit these values.
+3. Optional: in **Settings → Functions**, set the region close to your Supabase project (for example `bom1` for Mumbai).
+4. Deploy. Every push to `main` redeploys automatically.
+5. In Supabase **Authentication → URL Configuration**, set **Site URL** to `https://<your-domain>` and add `https://<your-domain>/auth/callback` to **Redirect URLs**, so sign-up confirmation links return to the app.
+
+Live deployment of this build: https://vyaparsaathi-psi.vercel.app
+
+---
+
 ## Integrations
 
 The interfaces live in `src/lib/integrations/`. **None are active in this build.** The Settings page shows each one as *Not connected*.
