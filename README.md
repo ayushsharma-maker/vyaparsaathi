@@ -6,6 +6,14 @@ Customers send orders as WhatsApp messages, voice notes, photos of handwritten l
 
 It sits in front of your accounting software (Tally, BUSY, Zoho Books). It handles order intake and quotations; your books stay where they are.
 
+**Live demo:** https://vyaparsaathi-psi.vercel.app (click "Try the live demo", no sign-up needed)
+
+| | |
+|---|---|
+| Architecture map | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) |
+| Evaluation and benchmarks | [docs/EVALUATION.md](docs/EVALUATION.md): 59-line Order Desk benchmark, **0 wrong products auto-approved**, live latency |
+| Run the evaluation | `npm run eval` |
+
 ---
 
 ## What it does

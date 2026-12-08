@@ -1,0 +1,864 @@
+{
+  "generated_by": "npm run eval",
+  "metrics": {
+    "cases": 59,
+    "catalogue_products": 27,
+    "parsing": {
+      "quantity_accuracy_pct": 100,
+      "unit_accuracy_pct": 100
+    },
+    "matching_on_orderable_lines": {
+      "lines": 39,
+      "top1_product_accuracy_pct": 100,
+      "auto_verified_pct": 97.4,
+      "sent_for_human_check_pct": 2.6
+    },
+    "safety": {
+      "auto_verified_lines": 38,
+      "wrong_product_auto_verified": 0,
+      "auto_verify_precision_pct": 100,
+      "risky_lines": 20,
+      "risky_lines_flagged_for_human_pct": 100
+    },
+    "by_kind": {
+      "clear": {
+        "lines": 27,
+        "auto_verified": 27,
+        "correct_top1": 27
+      },
+      "hinglish": {
+        "lines": 12,
+        "auto_verified": 11,
+        "correct_top1": 12
+      },
+      "ambiguous": {
+        "lines": 7,
+        "auto_verified": 0,
+        "correct_top1": 7
+      },
+      "variant_not_stocked": {
+        "lines": 9,
+        "auto_verified": 0,
+        "correct_top1": 0
+      },
+      "not_in_catalogue": {
+        "lines": 4,
+        "auto_verified": 0,
+        "correct_top1": 0
+      }
+    }
+  },
+  "rows": [
+    {
+      "text": "100 bag ultratech cement",
+      "qty": 100,
+      "unit": "bag",
+      "expect": [
+        "CEM-UT-53"
+      ],
+      "kind": "clear",
+      "parsedQty": 100,
+      "parsedUnit": "bag",
+      "product": "CEM-UT-53",
+      "status": "matched",
+      "confidence": 1
+    },
+    {
+      "text": "50 bag ACC gold cement",
+      "qty": 50,
+      "unit": "bag",
+      "expect": [
+        "CEM-ACC-PPC"
+      ],
+      "kind": "clear",
+      "parsedQty": 50,
+      "parsedUnit": "bag",
+      "product": "CEM-ACC-PPC",
+      "status": "matched",
+      "confidence": 1
+    },
+    {
+      "text": "40 bag ambuja plus cement",
+      "qty": 40,
+      "unit": "bag",
+      "expect": [
+        "CEM-AMB-PPC"
+      ],
+      "kind": "clear",
+      "parsedQty": 40,
+      "parsedUnit": "bag",
+      "product": "CEM-AMB-PPC",
+      "status": "matched",
+      "confidence": 1
+    },
+    {
+      "text": "30 bag birla a1 cement",
+      "qty": 30,
+      "unit": "bag",
+      "expect": [
+        "CEM-BIR-A1"
+      ],
+      "kind": "clear",
+      "parsedQty": 30,
+      "parsedUnit": "bag",
+      "product": "CEM-BIR-A1",
+      "status": "matched",
+      "confidence": 1
+    },
+    {
+      "text": "2000 kg tata tiscon 8mm",
+      "qty": 2000,
+      "unit": "kg",
+      "expect": [
+        "TMT-TAT-8"
+      ],
+      "kind": "clear",
+      "parsedQty": 2000,
+      "parsedUnit": "kg",
+      "product": "TMT-TAT-8",
+      "status": "matched",
+      "confidence": 1
+    },
+    {
+      "text": "1500 kg jsw 12mm tmt",
+      "qty": 1500,
+      "unit": "kg",
+      "expect": [
+        "TMT-JSW-12"
+      ],
+      "kind": "clear",
+      "parsedQty": 1500,
+      "parsedUnit": "kg",
+      "product": "TMT-JSW-12",
+      "status": "matched",
+      "confidence": 1
+    },
+    {
+      "text": "20 box kajaria 600x600 tiles",
+      "qty": 20,
+      "unit": "box",
+      "expect": [
+        "TIL-KAJ-600"
+      ],
+      "kind": "clear",
+      "parsedQty": 20,
+      "parsedUnit": "box",
+      "product": "TIL-KAJ-600",
+      "status": "matched",
+      "confidence": 1
+    },
+    {
+      "text": "15 box somany wall tile",
+      "qty": 15,
+      "unit": "box",
+      "expect": [
+        "TIL-SOM-WALL"
+      ],
+      "kind": "clear",
+      "parsedQty": 15,
+      "parsedUnit": "box",
+      "product": "TIL-SOM-WALL",
+      "status": "matched",
+      "confidence": 1
+    },
+    {
+      "text": "10 box johnson parking tile",
+      "qty": 10,
+      "unit": "box",
+      "expect": [
+        "TIL-JOH-PARK"
+      ],
+      "kind": "clear",
+      "parsedQty": 10,
+      "parsedUnit": "box",
+      "product": "TIL-JOH-PARK",
+      "status": "matched",
+      "confidence": 1
+    },
+    {
+      "text": "25 length supreme upvc pipe 1 inch",
+      "qty": 25,
+      "unit": "length",
+      "expect": [
+        "PIP-SUP-1IN"
+      ],
+      "kind": "clear",
+      "parsedQty": 25,
+      "parsedUnit": "length",
+      "product": "PIP-SUP-1IN",
+      "status": "matched",
+      "confidence": 1
+    },
+    {
+      "text": "30 length astral cpvc 3/4 inch pipe",
+      "qty": 30,
+      "unit": "length",
+      "expect": [
+        "PIP-AST-075"
+      ],
+      "kind": "clear",
+      "parsedQty": 30,
+      "parsedUnit": "length",
+      "product": "PIP-AST-075",
+      "status": "matched",
+      "confidence": 1
+    },
+    {
+      "text": "8 length finolex swr pipe 4 inch",
+      "qty": 8,
+      "unit": "length",
+      "expect": [
+        "PIP-FIN-SWR4"
+      ],
+      "kind": "clear",
+      "parsedQty": 8,
+      "parsedUnit": "length",
+      "product": "PIP-FIN-SWR4",
+      "status": "matched",
+      "confidence": 1
+    },
+    {
+      "text": "2 pc hindware wall hung wc",
+      "qty": 2,
+      "unit": "pc",
+      "expect": [
+        "SAN-HIN-WC"
+      ],
+      "kind": "clear",
+      "parsedQty": 2,
+      "parsedUnit": "pc",
+      "product": "SAN-HIN-WC",
+      "status": "matched",
+      "confidence": 1
+    },
+    {
+      "text": "5 pc cera wash basin",
+      "qty": 5,
+      "unit": "pc",
+      "expect": [
+        "SAN-CER-BAS"
+      ],
+      "kind": "clear",
+      "parsedQty": 5,
+      "parsedUnit": "pc",
+      "product": "SAN-CER-BAS",
+      "status": "matched",
+      "confidence": 1
+    },
+    {
+      "text": "2 pc jaquar pillar cock",
+      "qty": 2,
+      "unit": "pc",
+      "expect": [
+        "SAN-JAQ-PIL"
+      ],
+      "kind": "clear",
+      "parsedQty": 2,
+      "parsedUnit": "pc",
+      "product": "SAN-JAQ-PIL",
+      "status": "matched",
+      "confidence": 1
+    },
+    {
+      "text": "20 bag roff tile adhesive",
+      "qty": 20,
+      "unit": "bag",
+      "expect": [
+        "ADH-ROF-20"
+      ],
+      "kind": "clear",
+      "parsedQty": 20,
+      "parsedUnit": "bag",
+      "product": "ADH-ROF-20",
+      "status": "matched",
+      "confidence": 1
+    },
+    {
+      "text": "10 pc fevicol sh 1kg",
+      "qty": 10,
+      "unit": "pc",
+      "expect": [
+        "ADH-FEV-SH1"
+      ],
+      "kind": "clear",
+      "parsedQty": 10,
+      "parsedUnit": "pc",
+      "product": "ADH-FEV-SH1",
+      "status": "matched",
+      "confidence": 1
+    },
+    {
+      "text": "12 pc dr fixit lw",
+      "qty": 12,
+      "unit": "pc",
+      "expect": [
+        "ADH-DRF-LW"
+      ],
+      "kind": "clear",
+      "parsedQty": 12,
+      "parsedUnit": "pc",
+      "product": "ADH-DRF-LW",
+      "status": "matched",
+      "confidence": 1
+    },
+    {
+      "text": "4 coil havells 2.5 wire",
+      "qty": 4,
+      "unit": "coil",
+      "expect": [
+        "ELE-HAV-25"
+      ],
+      "kind": "clear",
+      "parsedQty": 4,
+      "parsedUnit": "coil",
+      "product": "ELE-HAV-25",
+      "status": "matched",
+      "confidence": 1
+    },
+    {
+      "text": "3 coil polycab 1.5 wire",
+      "qty": 3,
+      "unit": "coil",
+      "expect": [
+        "ELE-POL-15"
+      ],
+      "kind": "clear",
+      "parsedQty": 3,
+      "parsedUnit": "coil",
+      "product": "ELE-POL-15",
+      "status": "matched",
+      "confidence": 1
+    },
+    {
+      "text": "100 pc anchor roma switch",
+      "qty": 100,
+      "unit": "pc",
+      "expect": [
+        "ELE-ANC-SW6"
+      ],
+      "kind": "clear",
+      "parsedQty": 100,
+      "parsedUnit": "pc",
+      "product": "ELE-ANC-SW6",
+      "status": "matched",
+      "confidence": 1
+    },
+    {
+      "text": "50 pc philips 9w led bulb",
+      "qty": 50,
+      "unit": "pc",
+      "expect": [
+        "ELE-PHI-LED9"
+      ],
+      "kind": "clear",
+      "parsedQty": 50,
+      "parsedUnit": "pc",
+      "product": "ELE-PHI-LED9",
+      "status": "matched",
+      "confidence": 1
+    },
+    {
+      "text": "4 pc godrej mortise lock",
+      "qty": 4,
+      "unit": "pc",
+      "expect": [
+        "HAR-GOD-LCK"
+      ],
+      "kind": "clear",
+      "parsedQty": 4,
+      "parsedUnit": "pc",
+      "product": "HAR-GOD-LCK",
+      "status": "matched",
+      "confidence": 1
+    },
+    {
+      "text": "5 box wood screw",
+      "qty": 5,
+      "unit": "box",
+      "expect": [
+        "HAR-SCR-BOX"
+      ],
+      "kind": "clear",
+      "parsedQty": 5,
+      "parsedUnit": "box",
+      "product": "HAR-SCR-BOX",
+      "status": "matched",
+      "confidence": 1
+    },
+    {
+      "text": "20 pair hettich hinges 4 inch",
+      "qty": 20,
+      "unit": "pair",
+      "expect": [
+        "HAR-HNG-4"
+      ],
+      "kind": "clear",
+      "parsedQty": 20,
+      "parsedUnit": "pair",
+      "product": "HAR-HNG-4",
+      "status": "matched",
+      "confidence": 1
+    },
+    {
+      "text": "2 bucket asian paints apex ultima",
+      "qty": 2,
+      "unit": "bucket",
+      "expect": [
+        "PNT-ASN-APX"
+      ],
+      "kind": "clear",
+      "parsedQty": 2,
+      "parsedUnit": "bucket",
+      "product": "PNT-ASN-APX",
+      "status": "matched",
+      "confidence": 1
+    },
+    {
+      "text": "3 bucket berger primer",
+      "qty": 3,
+      "unit": "bucket",
+      "expect": [
+        "PNT-BER-PRM"
+      ],
+      "kind": "clear",
+      "parsedQty": 3,
+      "parsedUnit": "bucket",
+      "product": "PNT-BER-PRM",
+      "status": "matched",
+      "confidence": 1
+    },
+    {
+      "text": "ultratech 50 bori chahiye",
+      "qty": 50,
+      "unit": "bori",
+      "expect": [
+        "CEM-UT-53"
+      ],
+      "kind": "hinglish",
+      "parsedQty": 50,
+      "parsedUnit": "bori",
+      "product": "CEM-UT-53",
+      "status": "check",
+      "confidence": 1
+    },
+    {
+      "text": "tata ka sariya 8mm 500 kg",
+      "qty": 500,
+      "unit": "kg",
+      "expect": [
+        "TMT-TAT-8"
+      ],
+      "kind": "hinglish",
+      "parsedQty": 500,
+      "parsedUnit": "kg",
+      "product": "TMT-TAT-8",
+      "status": "matched",
+      "confidence": 1
+    },
+    {
+      "text": "jsw sariya 12 mm - 800 kg",
+      "qty": 800,
+      "unit": "kg",
+      "expect": [
+        "TMT-JSW-12"
+      ],
+      "kind": "hinglish",
+      "parsedQty": 800,
+      "parsedUnit": "kg",
+      "product": "TMT-JSW-12",
+      "status": "matched",
+      "confidence": 1
+    },
+    {
+      "text": "kajaria 2x2 tile 12 peti",
+      "qty": 12,
+      "unit": "peti",
+      "expect": [
+        "TIL-KAJ-600"
+      ],
+      "kind": "hinglish",
+      "parsedQty": 12,
+      "parsedUnit": "peti",
+      "product": "TIL-KAJ-600",
+      "status": "matched",
+      "confidence": 1
+    },
+    {
+      "text": "astral pauna inch pipe 10 length",
+      "qty": 10,
+      "unit": "length",
+      "expect": [
+        "PIP-AST-075"
+      ],
+      "kind": "hinglish",
+      "parsedQty": 10,
+      "parsedUnit": "length",
+      "product": "PIP-AST-075",
+      "status": "matched",
+      "confidence": 1
+    },
+    {
+      "text": "paanch pc jaquar tap",
+      "qty": 5,
+      "unit": "pc",
+      "expect": [
+        "SAN-JAQ-PIL"
+      ],
+      "kind": "hinglish",
+      "parsedQty": 5,
+      "parsedUnit": "pc",
+      "product": "SAN-JAQ-PIL",
+      "status": "matched",
+      "confidence": 1
+    },
+    {
+      "text": "das coil havells wire 2.5mm",
+      "qty": 10,
+      "unit": "coil",
+      "expect": [
+        "ELE-HAV-25"
+      ],
+      "kind": "hinglish",
+      "parsedQty": 10,
+      "parsedUnit": "coil",
+      "product": "ELE-HAV-25",
+      "status": "matched",
+      "confidence": 1
+    },
+    {
+      "text": "commode hindware 1 pc",
+      "qty": 1,
+      "unit": "pc",
+      "expect": [
+        "SAN-HIN-WC"
+      ],
+      "kind": "hinglish",
+      "parsedQty": 1,
+      "parsedUnit": "pc",
+      "product": "SAN-HIN-WC",
+      "status": "matched",
+      "confidence": 1
+    },
+    {
+      "text": "bees bag ambuja cement bhej dena",
+      "qty": 20,
+      "unit": "bag",
+      "expect": [
+        "CEM-AMB-PPC"
+      ],
+      "kind": "hinglish",
+      "parsedQty": 20,
+      "parsedUnit": "bag",
+      "product": "CEM-AMB-PPC",
+      "status": "matched",
+      "confidence": 1
+    },
+    {
+      "text": "opc 53 ultratech - 60 bag",
+      "qty": 60,
+      "unit": "bag",
+      "expect": [
+        "CEM-UT-53"
+      ],
+      "kind": "hinglish",
+      "parsedQty": 60,
+      "parsedUnit": "bag",
+      "product": "CEM-UT-53",
+      "status": "matched",
+      "confidence": 1
+    },
+    {
+      "text": "polycab wire 1.5 mm 2 coil",
+      "qty": 2,
+      "unit": "coil",
+      "expect": [
+        "ELE-POL-15"
+      ],
+      "kind": "hinglish",
+      "parsedQty": 2,
+      "parsedUnit": "coil",
+      "product": "ELE-POL-15",
+      "status": "matched",
+      "confidence": 1
+    },
+    {
+      "text": "fixit waterproofing 6 pc",
+      "qty": 6,
+      "unit": "pc",
+      "expect": [
+        "ADH-DRF-LW"
+      ],
+      "kind": "hinglish",
+      "parsedQty": 6,
+      "parsedUnit": "pc",
+      "product": "ADH-DRF-LW",
+      "status": "matched",
+      "confidence": 1
+    },
+    {
+      "text": "50 bag ppc cement",
+      "qty": 50,
+      "unit": "bag",
+      "expect": [
+        "CEM-ACC-PPC",
+        "CEM-AMB-PPC"
+      ],
+      "kind": "ambiguous",
+      "parsedQty": 50,
+      "parsedUnit": "bag",
+      "product": "CEM-ACC-PPC",
+      "status": "check",
+      "confidence": 1
+    },
+    {
+      "text": "40 bag cement",
+      "qty": 40,
+      "unit": "bag",
+      "expect": [
+        "CEM-UT-53",
+        "CEM-ACC-PPC",
+        "CEM-AMB-PPC",
+        "CEM-BIR-A1"
+      ],
+      "kind": "ambiguous",
+      "parsedQty": 40,
+      "parsedUnit": "bag",
+      "product": "CEM-UT-53",
+      "status": "check",
+      "confidence": 1
+    },
+    {
+      "text": "10 coil wire",
+      "qty": 10,
+      "unit": "coil",
+      "expect": [
+        "ELE-HAV-25",
+        "ELE-POL-15"
+      ],
+      "kind": "ambiguous",
+      "parsedQty": 10,
+      "parsedUnit": "coil",
+      "product": "ELE-HAV-25",
+      "status": "check",
+      "confidence": 1
+    },
+    {
+      "text": "500 kg sariya",
+      "qty": 500,
+      "unit": "kg",
+      "expect": [
+        "TMT-TAT-8",
+        "TMT-JSW-12"
+      ],
+      "kind": "ambiguous",
+      "parsedQty": 500,
+      "parsedUnit": "kg",
+      "product": "TMT-TAT-8",
+      "status": "check",
+      "confidence": 1
+    },
+    {
+      "text": "20 box tile",
+      "qty": 20,
+      "unit": "box",
+      "expect": [
+        "TIL-KAJ-600",
+        "TIL-SOM-WALL",
+        "TIL-JOH-PARK"
+      ],
+      "kind": "ambiguous",
+      "parsedQty": 20,
+      "parsedUnit": "box",
+      "product": "TIL-KAJ-600",
+      "status": "check",
+      "confidence": 1
+    },
+    {
+      "text": "10 length pipe",
+      "qty": 10,
+      "unit": "length",
+      "expect": [
+        "PIP-SUP-1IN",
+        "PIP-AST-075",
+        "PIP-FIN-SWR4"
+      ],
+      "kind": "ambiguous",
+      "parsedQty": 10,
+      "parsedUnit": "length",
+      "product": "PIP-SUP-1IN",
+      "status": "check",
+      "confidence": 1
+    },
+    {
+      "text": "5 bucket paint",
+      "qty": 5,
+      "unit": "bucket",
+      "expect": [
+        "PNT-ASN-APX",
+        "PNT-BER-PRM"
+      ],
+      "kind": "ambiguous",
+      "parsedQty": 5,
+      "parsedUnit": "bucket",
+      "product": "PNT-ASN-APX",
+      "status": "check",
+      "confidence": 1
+    },
+    {
+      "text": "20 bag white cement birla",
+      "qty": 20,
+      "unit": "bag",
+      "expect": [],
+      "kind": "variant_not_stocked",
+      "parsedQty": 20,
+      "parsedUnit": "bag",
+      "product": "CEM-BIR-A1",
+      "status": "check",
+      "confidence": 0.78
+    },
+    {
+      "text": "1000 kg tata 16mm sariya",
+      "qty": 1000,
+      "unit": "kg",
+      "expect": [],
+      "kind": "variant_not_stocked",
+      "parsedQty": 1000,
+      "parsedUnit": "kg",
+      "product": "TMT-TAT-8",
+      "status": "check",
+      "confidence": 0.55
+    },
+    {
+      "text": "5 coil havells 4 sq mm wire",
+      "qty": 5,
+      "unit": "coil",
+      "expect": [],
+      "kind": "variant_not_stocked",
+      "parsedQty": 5,
+      "parsedUnit": "coil",
+      "product": "ELE-HAV-25",
+      "status": "check",
+      "confidence": 0.55
+    },
+    {
+      "text": "10 box kajaria 800x800 tile",
+      "qty": 10,
+      "unit": "box",
+      "expect": [],
+      "kind": "variant_not_stocked",
+      "parsedQty": 10,
+      "parsedUnit": "box",
+      "product": "TIL-KAJ-600",
+      "status": "check",
+      "confidence": 0.55
+    },
+    {
+      "text": "4 bucket asian paints tractor emulsion",
+      "qty": 4,
+      "unit": "bucket",
+      "expect": [],
+      "kind": "variant_not_stocked",
+      "parsedQty": 4,
+      "parsedUnit": "bucket",
+      "product": "PNT-ASN-APX",
+      "status": "check",
+      "confidence": 0.71
+    },
+    {
+      "text": "6 length supreme pipe 2 inch",
+      "qty": 6,
+      "unit": "length",
+      "expect": [],
+      "kind": "variant_not_stocked",
+      "parsedQty": 6,
+      "parsedUnit": "length",
+      "product": "PIP-SUP-1IN",
+      "status": "check",
+      "confidence": 0.55
+    },
+    {
+      "text": "3 pc jaquar shower",
+      "qty": 3,
+      "unit": "pc",
+      "expect": [],
+      "kind": "variant_not_stocked",
+      "parsedQty": 3,
+      "parsedUnit": "pc",
+      "product": "SAN-JAQ-PIL",
+      "status": "check",
+      "confidence": 0.71
+    },
+    {
+      "text": "10 pc philips 20w led batten",
+      "qty": 10,
+      "unit": "pc",
+      "expect": [],
+      "kind": "variant_not_stocked",
+      "parsedQty": 10,
+      "parsedUnit": "pc",
+      "product": "ELE-PHI-LED9",
+      "status": "check",
+      "confidence": 0.43
+    },
+    {
+      "text": "10 bag birla wallcare putty",
+      "qty": 10,
+      "unit": "bag",
+      "expect": [],
+      "kind": "variant_not_stocked",
+      "parsedQty": 10,
+      "parsedUnit": "bag",
+      "product": "CEM-BIR-A1",
+      "status": "check",
+      "confidence": 0.56
+    },
+    {
+      "text": "5000 pc red bricks",
+      "qty": 5000,
+      "unit": "pc",
+      "expect": [],
+      "kind": "not_in_catalogue",
+      "parsedQty": 5000,
+      "parsedUnit": "pc",
+      "product": null,
+      "status": "not_found",
+      "confidence": 0
+    },
+    {
+      "text": "20 pc pvc door",
+      "qty": 20,
+      "unit": "pc",
+      "expect": [],
+      "kind": "not_in_catalogue",
+      "parsedQty": 20,
+      "parsedUnit": "pc",
+      "product": null,
+      "status": "not_found",
+      "confidence": 0
+    },
+    {
+      "text": "2 pc kitchen sink",
+      "qty": 2,
+      "unit": "pc",
+      "expect": [],
+      "kind": "not_in_catalogue",
+      "parsedQty": 2,
+      "parsedUnit": "pc",
+      "product": null,
+      "status": "not_found",
+      "confidence": 0
+    },
+    {
+      "text": "15 bag river sand",
+      "qty": 15,
+      "unit": "bag",
+      "expect": [],
+      "kind": "not_in_catalogue",
+      "parsedQty": 15,
+      "parsedUnit": "bag",
+      "product": null,
+      "status": "not_found",
+      "confidence": 0
+    }
+  ]
+}
