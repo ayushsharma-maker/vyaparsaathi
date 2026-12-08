@@ -101,6 +101,15 @@ describe("catalogue matching", () => {
   it("does not invent products", () => {
     expect(matchProduct("marble polish", catalogue).status).toBe("not_found");
   });
+  it("never auto-verifies when the customer asked for something the product lacks", () => {
+    const white = matchProduct("white cement ultratech", catalogue);
+    expect(white.status).toBe("check");
+    expect(white.unmatched).toContain("white");
+    expect(matchProduct("ambuja cement", catalogue)).toMatchObject({ product_id: "amb", status: "matched" });
+    expect(matchProduct("acc gold cement", catalogue)).toMatchObject({ product_id: "acc", status: "matched" });
+    expect(matchProduct("8mm tata sariya", catalogue)).toMatchObject({ product_id: "tata8", status: "matched" });
+    expect(matchProduct("polycab 1.5", catalogue)).toMatchObject({ product_id: "pol", status: "matched" });
+  });
 });
 
 describe("order review", () => {

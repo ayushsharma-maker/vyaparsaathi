@@ -79,7 +79,12 @@ export function reviewLine(
     warnings.push("Not found in your catalogue. Pick a product or remove this line.");
     status = "problem";
   } else if (match.status === "check") {
-    warnings.push("Not fully sure about this product. Please confirm the match.");
+    const extra = "unmatched" in match && match.unmatched?.length ? match.unmatched : [];
+    warnings.push(
+      extra.length
+        ? `Customer asked for “${extra.join(" ")}”, which this product does not mention. It may be a different item.`
+        : "Not fully sure about this product. Please confirm the match.",
+    );
     status = "check";
   }
 

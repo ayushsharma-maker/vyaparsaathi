@@ -1,8 +1,13 @@
 const inr = new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR", maximumFractionDigits: 2, minimumFractionDigits: 0 });
+const inrPaise = new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR", minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const inr0 = new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR", maximumFractionDigits: 0 });
 const num = new Intl.NumberFormat("en-IN", { maximumFractionDigits: 2 });
 
-export const money = (n: number | string | null | undefined) => inr.format(Number(n ?? 0));
+/** Whole rupees print without decimals (₹380); amounts with paise always show two digits (₹103.60). */
+export const money = (n: number | string | null | undefined) => {
+  const v = Number(n ?? 0);
+  return Number.isInteger(Math.round(v * 100) / 100) ? inr.format(v) : inrPaise.format(v);
+};
 export const money0 = (n: number | string | null | undefined) => inr0.format(Number(n ?? 0));
 export const qty = (n: number | string | null | undefined) => num.format(Number(n ?? 0));
 

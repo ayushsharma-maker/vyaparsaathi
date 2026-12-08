@@ -20,6 +20,8 @@ export type MatchResult = {
   confidence: number; // 0..1
   status: "matched" | "check" | "not_found";
   alternatives: MatchCandidate[];
+  /** Descriptive words from the customer's text that the matched product does not contain (e.g. "white"). */
+  unmatched?: string[];
 };
 
 const SYNONYMS: Record<string, string> = {
@@ -90,6 +92,7 @@ export function matchProduct(query: string, catalogue: CatalogueProduct[]): Matc
     let total = 0;
     let hit = 0;
     let sizeMisses = 0;
+    const missed: string[] = [];
     for (const w of q) {
       const weight = brandToks.has(w) ? 2.5 : isSize(w) ? 1.5 : 1;
       total += weight;
@@ -100,21 +103,24 @@ export function matchProduct(query: string, catalogue: CatalogueProduct[]): Matc
       } else {
         const partial = [...toks].some((t) => t.length > 3 && w.length > 3 && (t.startsWith(w) || w.startsWith(t)));
         if (partial) hit += weight * 0.7;
+        else if (w.length >= 3) missed.push(w);
       }
     }
     const score = Math.max(0, hit / total - sizeMisses * 0.15);
-    return { product_id: p.id, name: p.name, score: Math.round(score * 100) / 100 };
+    return { product_id: p.id, name: p.name, score: Math.round(score * 100) / 100, missed };
   });
 
   scored.sort((a, b) => b.score - a.score);
   const best = scored[0];
   const second = scored[1];
-  const alternatives = scored.slice(0, 4).filter((s) => s.score > 0.2);
+  const alternatives = scored.slice(0, 4).filter((s) => s.score > 0.2).map(({ product_id, name, score }) => ({ product_id, name, score }));
 
   if (!best || best.score < 0.4) return { product_id: null, confidence: best?.score ?? 0, status: "not_found", alternatives };
   const gap = best.score - (second?.score ?? 0);
-  const status = best.score >= 0.7 && gap >= 0.12 ? "matched" : "check";
-  return { product_id: best.product_id, confidence: best.score, status, alternatives };
+  // A word the customer used that this product does not have (e.g. "white cement" vs a grey cement)
+  // means it may be a different product: never auto-verify it.
+  const status = best.score >= 0.7 && gap >= 0.12 && best.missed.length === 0 ? "matched" : "check";
+  return { product_id: best.product_id, confidence: best.score, status, alternatives, unmatched: best.missed };
 }
 
 const UNIT_MAP: Record<string, string> = {
